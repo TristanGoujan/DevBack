@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'openweather' => [
+        'base_url' => env('OPENWEATHER_API_URL', 'https://api.openweathermap.org/'),
+        'api_key' => env('OPENWEATHER_API_KEY'),
+    ],
+
 ];

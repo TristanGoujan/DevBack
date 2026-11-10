@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('places_id')->constrained()->onDelete('cascade');
             $table->boolean('is_favorite')->default(false);
             $table->boolean('send_forecast')->default(false);
+            $table->primary(['users_id', 'places_id']);
         });
     }
 

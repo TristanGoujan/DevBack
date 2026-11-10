@@ -1,5 +1,4 @@
 <?php
-// app/Services/WeatherService.php
 
 namespace App\Services;
 
@@ -9,10 +8,12 @@ class WeatherService
 {
     public function getWeatherData(float $latitude, float $longitude): ?array
     {
-        $response = Http::get(config('OPENWEATHER_API_URL') . 'data/2.5/weather', [
+        $baseUrl = rtrim(config('services.openweather.base_url'), '/');
+
+        $response = Http::get($baseUrl . '/data/2.5/weather', [
             'lat' => $latitude,
             'lon' => $longitude,
-            'appid' => config('OPENWEATHER_API_KEY'),
+            'appid' => config('services.openweather.api_key'),
             'units' => 'metric',
         ]);
 
