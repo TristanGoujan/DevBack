@@ -10,16 +10,18 @@ class WeatherController extends Controller
     public function show(Request $request, WeatherService $weather)
     {
         $data = $request->validate([
-            'lat' => ['nullable', 'numeric', 'between:-90,90'],
-            'lon' => ['nullable', 'numeric', 'between:-180,180'],
+            'city' => ['nullable', 'string', 'max:100'],
         ]);
 
-        // Dijon par défaut
-        $lat = $data['lat'] ?? 47.322;
-        $lon = $data['lon'] ?? 5.041;
+        $city = $data['city'] ?? null;
+        $weatherData = $city !== null ? $weather->getWeatherDataForCity($city) : null;
 
-        $weatherData = $weather->getWeatherData($lat, $lon);
+        if ($city !== null && ! $weatherData) {
+            return back()
+                ->withErrors(['city' => 'Aucune ville trouvée. Vérifiez le nom saisi.'])
+                ->withInput();
+        }
 
-        return view('weathertest', ['weather' => $weatherData]);
+        return view('weathertest', ['weather' => $weatherData, 'city' => $city]);
     }
 }

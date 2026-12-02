@@ -33,5 +33,14 @@ openweatherrequest fonctionne et renvoie bien le json --> manque a ajouter un in
 
 front vite fait
 
+Séance 4 : 
+fonction getWeatherDataForCity terminé, elle prend en argument $city qu'elle tire de l'input dans la page weatherTest et passe ce dernier a une requete GET vers l'api d'openweather qui renvoie une erreur si nom invalide attrapé dans le throw() pour le transformer en message d'erreur 
+La fonction prend ensuite le premier json renvoyé et vérifie si il est conforme (location et lat,long) pour enfin l'envoyer a getWeatherData qui va le repasser a openWeather pour récupérer les données météorologiques
+
+ajout de l'input permettant de transmettre $city dans le weathertest.blade.php et qui renvoie un message d'erreur si la ville n'est pas présente dans la bdd ou faute de frappe, l'erreur est défini dans le controlleur 
+Le controlleur quant a lui orchestre tout le bazar en allant chercher les données et en les mettant en forme pour les retourner dans le front 
+
+Résultats la recherche météo par ville fonctionne 
+
 
 
